@@ -1,0 +1,165 @@
+/* Tüm elementlerin box modelini sınır dahil (border-box) olarak ayarlar. Padding ve border, width/height içine dahil edilir. */
+*{
+    box-sizing: border-box;
+}
+
+/* Sayfa genel yazı tipi ve arka plan ayarları */
+body{
+  font-family: "Nunito", sans-serif;               /* Yazı tipi Nunito olsun, sistemde yoksa sans-serif kullanılsın */
+  font-optical-sizing: auto;                       /* Yazı tipinin optik boyutlandırmasını otomatik ayarlar */
+  font-weight: weight;                             /* Yazı kalınlığı (değer eksik, bir sayı olmalı örn. 400) */
+  font-style: italic;                              /* Yazıyı italik yapar */
+  margin: 0;                                       /* Sayfanın kenar boşluklarını sıfırlar */
+  background-image: url("../image/0322da10-ce13-4449-9add-da7b5514951a.jpg"); /* Arka plan resmi */
+  background-repeat: no-repeat;                    /* Arka plan tekrar etmesin */
+  background-position: center center;              /* Ortalanmış konumda yerleştir */
+  background-attachment: fixed;                    /* Scroll edince arka plan sabit kalsın */
+  background-size: cover;                          /* Arka plan tüm alanı kapsasın */
+}
+
+/* Üstteki menü çubuğu alanı */
+#menu{
+    height: 150px;                                 /* Yüksekliği 150px */
+    padding: 20px 20px;                            /* İç boşluk 20px */
+    margin: 0;                                     /* Dış boşluk sıfır */
+    background-image: url("../image/923373.jpg");  /* Arka plan görseli */
+    background-position: center center;            /* Ortalı yerleşim */
+    background-repeat: no-repeat;                  /* Görsel tekrarlanmasın */
+    background-attachment: fixed;                  /* Sabit arka plan */
+    background-size: cover;                        /* Alanı kaplayacak şekilde görsel boyutlandır */
+    position: relative;                            /* Altındaki nav’ı konumlandırmak için gerekli */
+}
+
+/* Menüdeki logo metni ayarları */
+#logo {
+    font-size: 50px;                               /* Yazı büyüklüğü */
+    color: #b4ddfd;                                /* Açık mavi renk */
+    text-align: center;                            /* Ortala */
+    display: block;                                /* Block element olsun */
+    margin: 0 auto;                                /* Yatayda ortala */
+    width: fit-content;                            /* İçeriğe göre genişlik */
+    text-shadow: 0px 1px 1px black;                /* Gölgelendirme */
+    font-weight: 600;                              /* Kalın yazı */
+}
+
+/* Navigasyon menüsü ayarları */
+nav{
+    position: absolute;                            /* Üzerine yerleştir */
+    bottom: 10px;                                  /* Alt boşluk */
+    left: 50%;                                     /* Ortaya hizalama */
+    transform: translateX(-50%);                   /* Gerçek ortalama */
+    display: flex;                                 /* Flex düzen */
+    flex-wrap: nowrap;                             /* Alt satıra geçmesin */
+    gap: 20px;                                     /* Öğeler arası boşluk */
+    justify-content: center;                       /* Ortala */
+    overflow-x: auto;                              /* Taşarsa yatay scroll */
+    white-space: nowrap;                           /* Satır içinde kal */
+    max-width: 100%;                               /* Genişlik sınırlı */
+    text-shadow: 0px 1px 1px black;                /* Gölge */
+}
+
+/* Linklerin normal hali */
+nav a:link{
+    text-decoration: none;                         /* Alt çizgi yok */
+    margin-right: 25px;                            /* Sağ boşluk */
+    color: #b4ddfd;                                /* Açık mavi */
+}
+
+/* Linkin üzerine gelince */
+nav a:hover{
+    border-bottom: #b4ddfd 2px solid;              /* Altına mavi çizgi */
+}
+
+/* Ziyaret edilmiş linkler */
+nav a:visited{
+    text-decoration: none;                         /* Alt çizgi olmasın */
+    margin-right: 25px;                            /* Sağ boşluk */
+    color: #b4ddfd;                                /* Renk değişmesin */
+}
+
+/* Menüdeki ikon ayarları */
+.ikon{
+    margin-right: 7px;                             /* Yazıyla ikon arası */
+    font-size: 16px;                               /* İkon boyutu */
+}
+
+/* Kaydırma çubuğu görünümü - sadece WebKit tabanlı tarayıcılar (Chrome, Safari) */
+nav::-webkit-scrollbar {
+  height: 8px;                                     /* Kalınlık */
+}
+
+nav::-webkit-scrollbar-track {
+  background: #74C0FC;                             /* Arka plan rengi */
+  border-radius: 10px;                             /* Oval köşe */
+}
+
+nav::-webkit-scrollbar-thumb {
+  background: #74C0FC;                             /* Kaydırma çubuğu rengi */
+  border-radius: 10px;                             /* Oval yapı */
+  border: 2px solid #b4ddfd;                       /* Kenarlık */
+}
+
+nav::-webkit-scrollbar-thumb:hover {
+  background: #74C0FC;                             /* Hover rengi */
+}
+
+/* Sayfa başlıkları */
+h3{
+    font-size: 55px;                               /* Büyük başlık */
+    color: #daeefd;                                /* Açık mavi ton */
+    text-shadow: 0px 1px 1px black;                /* Gölge efekti */
+    font-weight: 600;                              /* Kalın */
+}
+
+/* Ortalanmış içerik kutusu */
+.container{
+    width: 1200px;                                 /* Genişlik */
+    height: auto;                                  /* Yükseklik içeriğe göre */
+    margin: auto;                                  /* Ortala */
+}
+
+/* Oyunlar kısmı */
+#oyunlar{
+    padding: 50px;                                 /* İç boşluk */
+    text-align: center;                            /* Yazı ortalı */
+    height: auto;                                 /* Yükseklik */
+    width: 80%;                                    /* Sayfa genişliğinin %80’i */
+    margin: 70px auto 0 auto;                      /* Üst boşluk ve ortalama */
+    border-radius: 15px;                           /* Köşe ovalleştirme */
+    background-image: url("../image/a21a93f8-dbc9-47ee-9a0b-f1aca4578e90.jpg"); /* Arka plan */
+    background-repeat: no-repeat;                  /* Tekrar yok */
+    background-position: center center;            /* Ortala */
+    background-attachment: fixed;                  /* Scroll’da sabit */
+    background-size: cover;                        /* Tüm alanı kapla */
+}
+
+/* Kart (oyun kutusu) ayarları */
+.card{
+    width: 320px;                                  /* Genişlik */
+    height: 350px;                                 /* Yükseklik */
+    border: 1px solid #ddd;                        /* İnce gri çerçeve */
+    background-color: #daeefd;                     /* Açık mavi arka plan */
+    padding: 0;                                    /* İç boşluk yok */
+    display: inline-block;                         /* Yan yana dizilsin */
+}
+
+/* Kart içindeki görsel */
+.card img{
+    max-height: 210px;                             /* Maksimum yükseklik */
+    width: 100%;                                   /* Kart genişliği kadar */
+    height: auto;                                  /* Oranlı küçült */
+    display: block;                                /* Yeni satır */
+    margin: 0 auto;                                /* Ortala */
+    border-bottom: 1px solid #ddd;                 /* Alt çizgi */
+}
+
+/* Kart başlık yazısı */
+.baslikcard{
+    font-size: 18px;                               /* Yazı boyutu */
+    color: #003666;                                /* Lacivert renk tonu */
+}
+
+/* Kart üzerine gelince efekt */
+.card:hover{
+    border: 2px solid #003666;                     /* Daha kalın ve koyu kenarlık */
+}

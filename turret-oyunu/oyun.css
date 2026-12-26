@@ -1,0 +1,83 @@
+/* Genel tüm öğeler için başlangıç ayarları */
+*{
+    margin:0;
+    padding:0;    
+    box-sizing: border-box;
+    font-family: Arial, Helvetica, sans-serif;
+    user-select: none; /* Kullanıcının metin seçimini engeller */
+}
+
+/* Sayfa arka planı ve boyutu */
+body{
+    height:100vh;
+    background:black;
+}
+
+/* Ekrandan gizlenecek öğeler için sınıf */
+.hidden{
+    display:none !important;
+}
+
+/* Tuval alanı için özel imleç */
+canvas{
+    cursor: crosshair;
+}
+
+/* Skor göstergesi */
+div#score{
+    position: absolute;
+    top:0;
+    left:0;
+    padding:1rem;
+    color:white;
+    font-size:1.5rem;
+    user-select: none;
+}
+
+/* Öldürme sayacı */
+div#kills{
+    position: absolute;
+    top:30px;
+    left:0;
+    padding:1rem;
+    color:white;
+    font-size:1.5rem;
+    user-select: none;
+}
+
+/* Oyun paneli (oyun bittiğinde çıkan ekran gibi) */
+.panel{
+    background:white;
+    position:absolute;
+    padding:2rem;
+    border-radius: .5rem;
+    transform:translate(-50%,-50%);
+    top:50%;
+    left:50%;
+    display:flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+/* Panel başlığı */
+.panel h2{
+    color:red;
+}
+
+/* Panel açıklama metni */
+.panel p{
+    color:#444;
+    margin:2rem;
+}
+
+/* Panel butonu */
+.panel button{
+    outline: none;
+    border:none;
+    background:green;
+    color:white;
+    padding:.5rem 1.5rem;
+    font-size:1.4rem;
+    border-radius: .5rem;
+}

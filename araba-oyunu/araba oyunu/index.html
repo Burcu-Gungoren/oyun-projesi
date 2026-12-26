@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<!-- Belge türünü HTML5 olarak tanımlar -->
+<html lang="en">
+    <head>
+        <!-- Karakter kodlamasını UTF-8 olarak ayarlar -->
+        <meta charset="UTF-8">
+        
+        <!-- Sayfanın tüm cihazlarda doğru ölçeklendirilmesini sağlar -->
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        
+        <!-- Sayfa başlığını belirler (tarayıcı sekmesinde görünür) -->
+        <title>Oyun</title>
+
+        <!-- Dahili CSS stilleri -->
+        <style>
+            /* Tüm HTML elemanlarının varsayılan margin ve padding'ini sıfırlar.
+               Kutu modelinin taşmalarını engellemek için box-sizing ayarlanır. */
+            * {
+                margin: 0;
+                padding: 0;
+                box-sizing: border-box;
+            }
+
+            /* Sayfa boyunca taşmayı (scroll) engeller */
+            body {
+                overflow: hidden;
+            }
+        </style>
+    </head>
+    <body>
+        <!-- Harici JavaScript dosyasını (oyun.js) çağırır -->
+        <script src="oyun.js"></script>
+    </body>
+</html>

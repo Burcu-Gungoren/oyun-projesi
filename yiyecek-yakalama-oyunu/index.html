@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Yiyecek Yakalama Oyunu</title>
+
+  <!-- Harici css dosyası eklemek için -->
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Oyun alanı-->
+  <div id="game">
+    <div id="player"></div>
+  </div>
+  <!-- Puan ve can bilgileri-->
+  <div id="scoreboard">
+    <span>Puan: <span id="score">0</span></span>
+    <span>Can: <span id="lives">3</span></span>
+    <button id="restartBtn">🔁 Tekrar Oyna</button>
+  </div>
+  <!-- Oyun bitince görüntülenen mesaj-->
+  <div id="gameOverMessage" style="display: none;">
+    💀 Oyun Bitti! Skorunuz: <span id="finalScore">0</span>
+  </div>
+  
+  <!-- Javascript dosyası eklendi-->
+  <script src="script.js"></script>
+</body>
+</html>

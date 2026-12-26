@@ -1,0 +1,20 @@
+# Unused library source files
+OwlCarousel2-2.3.4/
+
+# Dependencies
+node_modules/
+
+# IDE files
+.vscode/
+.idea/
+
+# Environment variables
+.env
+.env.local
+
+# System files
+Thumbs.db
+.DS_Store
+
+# Logs
+*.log

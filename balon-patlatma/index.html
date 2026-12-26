@@ -1,0 +1,29 @@
+
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <!-- Tarayıcı sekmesinde görünen başlık -->
+  <title>Bubble Shooter Oyunu</title>
+  <!-- Harici stil dosyasını sayfaya bağlar -->
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Sayfa başlığı -->
+  <h1>Bubble Shooter</h1>
+
+  <!-- Oyun arayüzü bölümü -->
+  <div id="game-ui">
+    <!-- Oyunu yeniden başlatmak için buton -->
+    <button id="restartBtn">🔁 Yeniden Başlat</button>
+    <!-- Oyuncunun skorunu gösteren alan -->
+    <span id="scoreDisplay">Skor: 0</span>
+  </div>
+
+  <!-- Oyun alanı için canvas öğesi -->
+  <canvas id="gameCanvas" width="2400" height="1100"></canvas>
+
+  <!-- Harici JavaScript dosyasını sayfaya bağlar -->
+  <script src="script.js"></script>
+</body>
+</html>

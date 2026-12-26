@@ -1,0 +1,206 @@
+<!DOCTYPE html> <!-- HTML5 belgesi olduğunu belirtir -->
+<html lang="tr"> <!-- Sayfa dili Türkçe olarak ayarlandı -->
+<head>
+  <meta charset="UTF-8"> <!-- Türkçe karakterler için UTF-8 -->
+  <title>Yılan Oyunu</title> <!-- Tarayıcı sekmesinde görülecek başlık -->
+  <style>
+    /* Genel sayfa stili */
+    body {
+      text-align: center; /* İçerikleri ortala */
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; /* Yazı tipi */
+      background: linear-gradient(to right, #1f4037, #99f2c8); /* Arka plan geçişi */
+      color: #fff; /* Yazı rengi beyaz */
+      margin: 0;
+      padding: 20px;
+    }
+
+    /* Başlık stili */
+    h1 {
+      margin-bottom: 10px;
+      text-shadow: 2px 2px 5px #000; /* Gölge efekti */
+    }
+
+    /* Skor ve en yüksek skor kutusu */
+    #info-box {
+      display: flex;
+      justify-content: center;
+      gap: 30px;
+      margin-bottom: 10px;
+    }
+
+    /* Skor kutularının iç stili */
+    .info {
+      background-color: rgba(0, 0, 0, 0.3); /* Yarı saydam arka plan */
+      padding: 10px 20px;
+      border-radius: 10px;
+      box-shadow: 0 0 10px rgba(0, 0, 0, 0.5);
+    }
+
+    /* Oyun alanı (canvas) stili */
+    canvas {
+      background-color: #000; /* Siyah arka plan */
+      display: block;
+      margin: 20px auto;
+      border: 4px solid white;
+      border-radius: 10px;
+    }
+
+    /* Buton ve seçim kutusu stili */
+    select, button {
+      padding: 10px 20px;
+      font-size: 16px;
+      border: none;
+      border-radius: 8px;
+      margin: 10px 5px;
+      cursor: pointer;
+      background-color: #0a9396;
+      color: white;
+      transition: background 0.3s; /* Geçiş efekti */
+    }
+
+    /* Buton/seçim kutusu üzerine gelindiğinde */
+    select:hover, button:hover {
+      background-color: #007f7f;
+    }
+  </style>
+</head>
+<body>
+  <h1>🐍 Yılan Oyunu</h1> <!-- Oyun başlığı -->
+
+  <!-- Skor bilgilerini içeren kutular -->
+  <div id="info-box">
+    <div class="info" id="score">Skor: 0</div> <!-- Anlık skor -->
+    <div class="info" id="highScore">En Yüksek Skor: 0</div> <!-- En yüksek skor -->
+  </div>
+
+  <!-- Oyun alanı -->
+  <canvas id="game" width="400" height="400"></canvas>
+
+  <!-- Zorluk seçimi ve başlatma butonu -->
+  <div>
+    <label for="speed">Zorluk:</label>
+    <select id="speed">
+      <option value="200">Kolay</option>
+      <option value="150" selected>Orta</option>
+      <option value="100">Zor</option>
+    </select>
+    <button onclick="startGame()">🎮 Oyuna Başla</button>
+  </div>
+
+  <script>
+    // HTML öğelerini değişkenlere ata
+    const canvas = document.getElementById("game");
+    const ctx = canvas.getContext("2d");
+    const scoreEl = document.getElementById("score");
+    const highScoreEl = document.getElementById("highScore");
+    const speedSelect = document.getElementById("speed");
+
+    // Oyunla ilgili değişkenler
+    let snake, dx, dy, food, score, game;
+    let highScore = localStorage.getItem("highScore") || 0;
+    highScoreEl.innerText = "En Yüksek Skor: " + highScore;
+
+    // Oyunu başlat
+    function startGame() {
+      snake = [{ x: 200, y: 200 }]; // Yılanın başlangıç konumu
+      dx = 20;
+      dy = 0;
+      food = randomFood(); // Rastgele yemek konumu
+      score = 0;
+      scoreEl.innerText = "Skor: 0";
+
+      clearInterval(game); // Önceki oyun döngüsünü durdur
+      const interval = parseInt(speedSelect.value);
+      game = setInterval(draw, interval); // Yeni oyun döngüsünü başlat
+    }
+
+    // Oyun döngüsü (çizim ve mantık)
+    function draw() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height); // Ekranı temizle
+
+      // Yılanı çiz
+      for (let i = 0; i < snake.length; i++) {
+        ctx.fillStyle = `hsl(${120 + i * 5}, 100%, 50%)`;
+        ctx.shadowColor = "lime";
+        ctx.shadowBlur = 10;
+        ctx.fillRect(snake[i].x, snake[i].y, 20, 20);
+        ctx.shadowBlur = 0;
+      }
+
+      // Yemi çiz
+      ctx.fillStyle = "red";
+      ctx.shadowColor = "red";
+      ctx.shadowBlur = 15;
+      ctx.fillRect(food.x, food.y, 20, 20);
+      ctx.shadowBlur = 0;
+
+      // Yeni yılan başı
+      const head = { x: snake[0].x + dx, y: snake[0].y + dy };
+
+      // Kenarlardan geçiş
+      if (head.x < 0) head.x = canvas.width - 20;
+      else if (head.x >= canvas.width) head.x = 0;
+      if (head.y < 0) head.y = canvas.height - 20;
+      else if (head.y >= canvas.height) head.y = 0;
+
+      // Çarpışma kontrolü
+      if (isCollision(head)) {
+        alert("💥 Oyun bitti! Skorun: " + score);
+        clearInterval(game); // Oyunu durdur
+        if (score > highScore) {
+          highScore = score;
+          localStorage.setItem("highScore", highScore);
+          highScoreEl.innerText = "En Yüksek Skor: " + highScore;
+          alert("🎉 Yeni rekor! Skorun: " + highScore);
+        }
+        return;
+      }
+
+      snake.unshift(head); // Yeni başı ekle
+
+      // Yiyecekle temas
+      if (head.x === food.x && head.y === food.y) {
+        score += 10;
+        scoreEl.innerText = "Skor: " + score;
+        food = randomFood(); // Yeni yemek oluştur
+      } else {
+        snake.pop(); // Kuyruğu çıkar
+      }
+    }
+
+    // Çarpışma olup olmadığını kontrol eder
+    function isCollision(head) {
+      for (let i = 1; i < snake.length; i++) {
+        if (head.x === snake[i].x && head.y === snake[i].y) {
+          return true;
+        }
+      }
+      return false;
+    }
+
+    // Yön değiştirme olayları
+    function changeDirection(e) {
+      if (e.key === "ArrowUp" && dy === 0) {
+        dx = 0; dy = -20;
+      } else if (e.key === "ArrowDown" && dy === 0) {
+        dx = 0; dy = 20;
+      } else if (e.key === "ArrowLeft" && dx === 0) {
+        dx = -20; dy = 0;
+      } else if (e.key === "ArrowRight" && dx === 0) {
+        dx = 20; dy = 0;
+      }
+    }
+
+    // Rastgele yemek konumu oluştur
+    function randomFood() {
+      return {
+        x: Math.floor(Math.random() * 20) * 20,
+        y: Math.floor(Math.random() * 20) * 20
+      };
+    }
+
+    // Klavye dinleyicisi (yön kontrolü)
+    document.addEventListener("keydown", changeDirection);
+  </script>
+</body>
+</html>

@@ -1,0 +1,181 @@
+/* Tüm öğelerin margin ve padding'ini sıfırlar, kutu boyutlandırmasını sınırlar */
+*{
+    margin: 0px;
+    padding: 0px;
+    box-sizing: border-box;
+}
+
+/* Body alanı tam ekran olacak şekilde ayarlanır ve içeriği ortalar */
+body{
+    width: 100%;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden; /* Taşmaları gizler */
+}
+
+/* Oyun alanı konteyneri */
+.game{
+    width: 100%;
+    height: 500px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    position: relative; /* İçindeki öğeler için referans konum sağlar */
+}
+
+/* Dino karakterinin konumu ve katmanı */
+#dino{
+    position: absolute;
+    bottom: 20px;
+    left: 50px;
+    z-index: 10; /* Üstte görünmesi için */
+}
+
+/* Dino görselinin boyutu */
+#dino img{
+    width: 80px;
+    height: 80px;
+}
+
+/* Kaktüsün konumu ve katmanı */
+#cactus{
+    position: absolute;
+    bottom: 20px;
+    right: 50px;
+    z-index: 5; /* Dino'nun arkasında olacak */
+}
+
+/* Kaktüs görselinin boyutu */
+#cactus img{
+    width: 120px;
+    height: 80px;
+}
+
+/* Yol görselinin konumu ve boyutu */
+#road{
+    position: absolute;
+    bottom: 0px;
+    left: 0px;
+    width: 200%; /* Hareket efekti için geniş tutulmuş */
+    height: 30px;
+}
+
+/* Yol görselinin boyutu */
+#road img{
+    width: 200%;
+    height: 30px;
+}
+
+/* Bulut görselinin konumu ve boyutu */
+#cloud{
+    position: absolute;
+    top: 0px;
+    left: 0px;
+    width: 200%;
+    height: 200px;
+}
+
+/* Bulut görselinin boyutu */
+#cloud img{
+    width: 200%;
+    height: 200px;
+}
+
+/* Dino zıplama animasyonu (yukarı çıkıp geri inme) */
+@keyframes dinoAnimation{
+    0%{
+        bottom: 20px;
+    }
+    50%{
+        bottom: 200px;
+    }
+    100%{
+        bottom: 20px;
+    }
+}
+
+/* Kaktüsün sağdan sola hareketi */
+@keyframes cactusAnimation{
+    0%{
+        right: -50px;
+    }
+    100%{
+        right: 100%;
+    }
+}
+
+/* Yolun sola kayarak hareket ediyormuş gibi görünmesi */
+@keyframes roadAnimation{
+    0%{
+        left: 0px;
+    }
+    100%{
+        left: -100%;
+    }
+}
+
+/* Dino'ya animasyonu uygular (zıplama) */
+.dinoActive{
+    animation: dinoAnimation 1s linear infinite;
+}
+
+/* Yolun hareket etmesini sağlar */
+.roadActive{
+    animation: roadAnimation 2.1s linear infinite;
+}
+
+/* Kaktüsün hareket etmesini sağlar */
+.cactusActive{
+    animation: cactusAnimation 2s linear infinite;
+}
+
+/* Puan kutusu: sağ üst köşeye hizalanmış */
+.score{
+    width: 80%;
+    height: 30px;
+    display: flex;
+    justify-content: end;
+    align-items: center;
+    position: absolute;
+    top: 130px;
+    font-size: 22px;
+}
+
+/* Puan yazısı turuncu renkte */
+.score b{
+    color: orange;
+}
+
+/* Başlangıç ve bitiş mesajlarının yazı kalınlığı */
+#first, #last{
+    font-weight: 700;
+}
+
+/* Başlangıç mesajının font boyutu ve rengi */
+#first{
+    font-size: 50px;
+    color: teal;
+}
+
+/* Bitiş mesajı: ortalanmış, sütun olarak dizilmiş ve varsayılan olarak gizli */
+#last{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    display: none;
+}
+
+/* Bitiş mesajı başlığı */
+#last h2{
+    font-size: 70px;
+    color: orange;
+}
+
+/* Bitiş mesajı alt yazısı */
+#last p{
+    font-size: 30px;
+}

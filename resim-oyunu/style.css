@@ -1,0 +1,228 @@
+/* Ana renk değişkenleri */
+:root {
+  --primary-dark: #333;
+  --primary-light: #ededed;
+  --secondary-light: #fefefe;
+}
+
+/* Tüm elementlerde kutu boyutlama, padding ve margin sıfırlama */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  padding: 0;
+  margin: 0;
+}
+
+/* HTML elemanına footer desteği için pozisyon ve minimum yükseklik */
+html {
+  /* footer support */
+  position: relative;
+  min-height: 100%;
+}
+
+/* Body için arka plan, yazı rengi, font ayarları ve footer boşluğu */
+body {
+  background-color: var(--primary-light);
+  color: var(--primary-dark);
+  font-family: 'Roboto', sans-serif;
+  line-height: 1.6;
+  /* footer support */
+  margin-bottom: 100px;
+}
+
+/* Başlıkların satır yüksekliği */
+h1 {
+  line-height: 1.2;
+}
+
+/* Buton ve input elementleri için ortak stil ayarları */
+button,
+input {
+  width: 100%;
+  border: none;
+  color: inherit;
+  font-family: inherit;
+  font-size: inherit;
+  cursor: pointer;
+  outline: none;
+}
+
+/* HEADER */
+
+/* Üst bölüm padding ayarı */
+.header {
+  padding: 30px 0;
+}
+
+/* Başlık ortalanması ve font büyüklüğü */
+.title {
+  text-align: center;
+  font-size: 80px;
+}
+
+/* MAIN */
+
+/* Ana bölümde flex ayarları ve boşluk */
+.main {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 100px;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+/* Ayarlar paneli flex sütun ve boşluk ayarları */
+.settings {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 30px;
+  width: 200px;
+}
+
+/* Butonların padding, kenarlık ve köşe yuvarlama */
+button {
+  padding: 10px 20px;
+  border: 1px solid var(--primary-dark);
+  border-radius: 5px;
+}
+
+/* Aktif buton rengi */
+button.active {
+  background-color: var(--primary-dark);
+  color: var(--primary-light);
+}
+
+/* Buton ve renk inputları için geçiş efekti */
+button,
+input[type='color'] {
+  transition: transform 0.1s ease-in-out;
+}
+
+/* Hover efektleri */
+button:hover,
+input[type='color']:hover {
+  transform: scale(1.05);
+}
+
+/* Aktifken renk inputunun küçülme animasyonu */
+input[type='color']:active {
+  transition: transform 0.05s ease-in-out;
+  transform: scale(1);
+}
+
+/* Renk inputunun görünümü */
+input[type='color'] {
+  appearance: none;
+  width: 100px;
+  height: 100px;
+  padding: 10px;
+  border: none;
+  background-color: transparent;
+}
+
+/* Webkit renk kutucuğu sarma ayarları */
+input[type='color']::-webkit-color-swatch-wrapper {
+  padding: 0;
+}
+
+/* Renk kutucuğu stil ayarları */
+input[type='color']::-webkit-color-swatch {
+  border: none;
+  border-radius: 50px;
+  box-shadow: rgba(0, 0, 0, 0.24) 0px 3px 8px;
+}
+
+/* Boyut değeri yazısı için margin ve font büyüklüğü */
+.size-value {
+  margin-bottom: -20px;
+  font-size: 20px;
+}
+
+/* Kaydırıcı inputun temel görünümü */
+input[type='range'] {
+  appearance: none;
+  background-color: var(--primary-light);
+}
+
+/* Kaydırıcı rayının görünümü */
+input[type='range']::-webkit-slider-runnable-track {
+  height: 10px;
+  border: 1px solid var(--primary-dark);
+  border-radius: 25px;
+  background: var(--secondary-light);
+}
+
+/* Kaydırıcı başlığının görünümü */
+input[type='range']::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 24px;
+  height: 24px;
+  border-radius: 25px;
+  margin-top: -8px;
+  background: var(--primary-dark);
+}
+
+/* Izgara (grid) görünümü ve gölge */
+.grid {
+  display: grid;
+  width: 500px;
+  height: 500px;
+  background-color: var(--secondary-light);
+  box-shadow: rgba(0, 0, 0, 0.24) 0px 3px 8px;
+}
+
+/* Izgara elemanları seçilemez */
+.grid-element {
+  user-select: none;
+}
+
+
+/* MEDIA QUERIES */
+
+/* 1200px altı ekranlarda main içeriği ortala */
+@media (max-width: 1200px) {
+  .main {
+    justify-content: center;
+  }
+}
+
+/* 850px altı ekranlarda boşluk ve boyut küçültme */
+@media (max-width: 850px) {
+  .main {
+    gap: 50px;
+  }
+
+  .settings {
+    width: 150px;
+    gap: 16px;
+  }
+
+  .size-value {
+    margin-bottom: -4px;
+  }
+
+  .grid {
+    width: 400px;
+    height: 400px;
+  }
+}
+
+/* 650px altı ekranlarda başlık boyutu küçültme ve flex yön değişimi */
+@media (max-width: 650px) {
+  .title {
+    font-size: 50px;
+  }
+
+  .main {
+    flex-direction: column-reverse;
+  }
+
+  .grid {
+    width: 300px;
+    height: 300px;
+  }
+}

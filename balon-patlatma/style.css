@@ -1,0 +1,55 @@
+/* Sayfa temel görünümünü ayarla */
+body {
+  margin: 0;
+  height: 100vh;
+   /* Gradyan arka plan */
+   background: linear-gradient(to top right, #a2d2ff, #cdb4db);
+ /* İçeriği dikey ve yatay ortala */
+   display: flex;
+
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+   /* Yazı tipi */
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+/* Başlık (h1) stil */
+h1 {
+  color: #333;
+  margin-bottom: 20px;
+  text-shadow: 1px 1px 2px #fff;
+}
+/* Oyun arayüzünü alt boşlukla ayır */
+#game-ui {
+  margin-bottom: 10px;
+}
+/* Butonların genel görünümü */
+button {
+  padding: 10px 20px;
+  font-size: 16px;
+  margin-right: 15px;
+  cursor: pointer;
+   /* Buton rengi ve köşe yumuşatma */
+  background-color: #ffadad;
+  border: none;
+  border-radius: 5px;
+  /* Hafif gölgelendirme */
+  box-shadow: 2px 2px 5px rgba(0,0,0,0.2);
+  transition: transform 0.2s ease;
+}
+/* Buton hover efekti */
+button:hover {
+  transform: scale(1.05);
+}
+/* Skor yazı stili */
+#scoreDisplay {
+  font-size: 18px;
+  font-weight: bold;
+  color: #333;
+}
+/* Oyun alanı görünümü */
+canvas {
+  border: 4px solid #333;
+  box-shadow: 0 0 20px rgba(0,0,0,0.2);
+  background-color: #fefae0;
+}

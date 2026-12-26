@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en"> 
+<head>
+    <meta charset="UTF-8"> 
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"> <!-- Mobil uyumlu görünüm ayarı -->
+    <title>Dino Game</title> <!-- Sekme başlığı -->
+    <link rel="stylesheet" href="../dinazor-oyunu/style.css"> <!-- Harici CSS dosyası bağlantısı -->
+</head>
+<body>
+
+    <!-- Oyun kapsayıcısı -->
+    <div class="game">
+
+        <!-- Dino karakteri -->
+        <div id="dino">
+            <img src="../image/dino.jpg" alt=""> <!-- Dinozoru temsil eden görsel -->
+        </div>
+
+        <!-- Kaktüs engeli -->
+        <div id="cactus">
+            <img src="../image/cactus.png" alt=""> <!-- Engel olarak kullanılan kaktüs görseli -->
+        </div>
+
+        <!-- Arka plandaki bulut -->
+        <div id="cloud">
+            <img src="../image/cloud.jpg" alt=""> <!-- Gökyüzündeki bulut görseli -->
+        </div>
+
+        <!-- Yol görseli -->
+        <div id="road">
+            <img src="../image/road.png" alt=""> <!-- Alt kısımdaki zemin (yol) görseli -->
+        </div>
+
+        <!-- Puan gösterimi -->
+        <div class="score">
+            Puan &nbsp; <b id="score">0</b> <!-- Başlangıç puanı 0, dinamik olarak artacak -->
+        </div>
+
+        <!-- Oyun başlangıç mesajı -->
+        <div id="first">
+            Başlamak için W'a Bas  <!-- Oyunun başlaması için kullanıcıya yönerge -->
+        </div>
+
+        <!-- Oyun bitince gösterilecek mesaj -->
+        <div id="last">
+            <h2>Oyun Bitti</h2> <!-- Başlık -->
+            <p>Başlamak için W'a Bas</p> <!-- Yeniden başlatma yönergesi -->
+        </div>
+    </div>
+
+    <!-- JavaScript dosyası bağlantısı (oyunun davranışlarını kontrol eder) -->
+    <script src="../dinazor-oyunu/script.js"></script>
+</body>
+</html>

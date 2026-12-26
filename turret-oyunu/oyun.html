@@ -1,0 +1,29 @@
+<!DOCTYPE html> <!-- HTML5 belgesi olduğunu belirtir -->
+<html lang="en"> <!-- Sayfa dili İngilizce olarak tanımlandı -->
+    <head>
+        <meta charset="UTF-8"> <!-- Türkçe karakter desteği için karakter seti -->
+        <meta name="viewport" content="width=device-width, initial-scale=1.0"> <!-- Mobil uyumlu görünüm ayarı -->
+        <title>Game</title> <!-- Sekmede gözükecek başlık -->
+        <link rel="stylesheet" href="oyun.css"> <!-- Harici CSS dosyası bağlantısı -->
+    </head>
+    <body>
+        <!-- Skor gösterge alanı -->
+        <div id="score"></div>
+
+        <!-- Öldürme sayısı gösterge alanı -->
+        <div id="kills"></div>
+
+        <!-- Oyun başlatma paneli -->
+        <div id="start" class="panel">
+            <h2>SÜPER OYUN</h2> <!-- Oyun başlığı -->
+            <p>Düşmanlara karşı kendini koru !</p> <!-- Açıklama metni -->
+            <button onclick="init();">BAŞLA</button> <!-- Başlat butonu, init() fonksiyonunu tetikler -->
+        </div>
+
+        <!-- Oyun alanı (canvas) -->
+        <canvas id="canvas"></canvas>
+
+        <!-- Harici JavaScript dosyası -->
+        <script src="oyun.js"></script>
+    </body>
+</html>

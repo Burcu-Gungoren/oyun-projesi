@@ -1,0 +1,244 @@
+/* Owl Carousel ana konteyneri ve iç elemanlarının temel stilleri */
+.owl-carousel,
+.owl-carousel .owl-item {
+    -webkit-tap-highlight-color: transparent; /* Mobilde dokunma vurgusunu kaldırır */
+    position: relative;
+}
+
+/* Owl Carousel gizli başlangıçta, tam genişlik ve z-index ayarı */
+.owl-carousel {
+    display: none; /* Sayfa yüklendiğinde gizli */
+    width: 100%; /* Tam genişlik */
+    z-index: 1; /* Stacking context */
+}
+
+/* Stage (sahne) konumu ve dokunma eylemi ayarları */
+.owl-carousel .owl-stage {
+    position: relative;
+    -ms-touch-action: pan-Y;
+    touch-action: manipulation;
+    -moz-backface-visibility: hidden;
+}
+
+/* Clearfix için sahnenin sonuna gizli blok ekleme */
+.owl-carousel .owl-stage:after {
+    content: ".";
+    display: block;
+    clear: both;
+    visibility: hidden;
+    line-height: 0;
+    height: 0;
+}
+
+/* Stage dış kabının konumu ve overflow gizleme */
+.owl-carousel .owl-stage-outer {
+    position: relative;
+    overflow: hidden;
+    -webkit-transform: translate3d(0,0,0); /* Donanım hızlandırma */
+}
+
+/* Item ve wrapper animasyon/transform ayarları */
+.owl-carousel .owl-item,
+.owl-carousel .owl-wrapper {
+    -webkit-backface-visibility: hidden;
+    -moz-backface-visibility: hidden;
+    -ms-backface-visibility: hidden;
+    -webkit-transform: translate3d(0,0,0);
+    -moz-transform: translate3d(0,0,0);
+    -ms-transform: translate3d(0,0,0);
+}
+
+/* Tekil öğelerin minimum yüksekliği, float ve dokunma ayarları */
+.owl-carousel .owl-item {
+    min-height: 1px;
+    float: left;
+    -webkit-backface-visibility: hidden;
+    -webkit-touch-callout: none;
+}
+
+/* Item içindeki resimlerin tam genişlikte görünmesi */
+.owl-carousel .owl-item img {
+    display: block;
+    width: 100%;
+}
+
+/* Noktalar veya navigasyon devre dışıysa gizle */
+.owl-carousel .owl-dots.disabled,
+.owl-carousel .owl-nav.disabled {
+    display: none;
+}
+
+/* JavaScript yoksa veya carousel yüklendiyse göster */
+.no-js .owl-carousel,
+.owl-carousel.owl-loaded {
+    display: block;
+}
+
+/* Noktalar ve navigasyon oklarının tıklanabilirliği, seçimi engelleme */
+.owl-carousel .owl-dot,
+.owl-carousel .owl-nav .owl-next,
+.owl-carousel .owl-nav .owl-prev {
+    cursor: pointer;
+    -webkit-user-select: none;
+    -khtml-user-select: none;
+    -moz-user-select: none;
+    -ms-user-select: none;
+    user-select: none;
+}
+
+/* Navigasyon butonlarının görünümü (background, renk, padding kaldırma) */
+.owl-carousel .owl-nav button.owl-next,
+.owl-carousel .owl-nav button.owl-prev,
+.owl-carousel button.owl-dot {
+    background: 0 0;
+    color: inherit;
+    border: none;
+    padding: 0 !important;
+    font: inherit;
+}
+
+/* Carousel yüklenirken şeffaf yapma ve gösterme */
+.owl-carousel.owl-loading {
+    opacity: 0;
+    display: block;
+}
+
+/* Gizli carousel için opaklık ayarı */
+.owl-carousel.owl-hidden {
+    opacity: 0;
+}
+
+/* Yenileme sırasında öğeleri gizle */
+.owl-carousel.owl-refresh .owl-item {
+    visibility: hidden;
+}
+
+/* Sürüklenme esnasında dokunma ve seçim engelleme */
+.owl-carousel.owl-drag .owl-item {
+    -ms-touch-action: pan-y;
+    touch-action: pan-y;
+    -webkit-user-select: none;
+    -moz-user-select: none;
+    -ms-user-select: none;
+    user-select: none;
+}
+
+/* Sürüklenebilir imleç */
+.owl-carousel.owl-grab {
+    cursor: move;
+    cursor: grab;
+}
+
+/* Sağdan sola dil yönü */
+.owl-carousel.owl-rtl {
+    direction: rtl;
+}
+
+/* Sağdan sola dilde öğelerin sağa float yapması */
+.owl-carousel.owl-rtl .owl-item {
+    float: right;
+}
+
+/* Animasyonlu öğelerin animasyon süresi ve dolgu modu */
+.owl-carousel .animated {
+    animation-duration: 1s;
+    animation-fill-mode: both;
+}
+
+/* Animasyonlu giriş ve çıkış öğelerinin z-index ayarları */
+.owl-carousel .owl-animated-in {
+    z-index: 0;
+}
+
+.owl-carousel .owl-animated-out {
+    z-index: 1;
+}
+
+/* fadeOut animasyonu tanımı */
+.owl-carousel .fadeOut {
+    animation-name: fadeOut;
+}
+
+@keyframes fadeOut {
+    0% {
+        opacity: 1;
+    }
+    100% {
+        opacity: 0;
+    }
+}
+
+/* Carousel yüksekliğinin geçiş animasyonu */
+.owl-height {
+    transition: height .5s ease-in-out;
+}
+
+/* Lazy load (tembel yükleme) öğelerinin opaklık geçişi */
+.owl-carousel .owl-item .owl-lazy {
+    opacity: 0;
+    transition: opacity .4s ease;
+}
+
+/* Lazy yükleme resimlerinde boş kaynak varsa maksimum yükseklik 0 */
+.owl-carousel .owl-item .owl-lazy:not([src]),
+.owl-carousel .owl-item .owl-lazy[src^=""] {
+    max-height: 0;
+}
+
+/* Lazy yüklenen resimlerin 3D korunumu */
+.owl-carousel .owl-item img.owl-lazy {
+    transform-style: preserve-3d;
+}
+
+/* Video sarmalayıcı konumu ve görünümü */
+.owl-carousel .owl-video-wrapper {
+    position: relative;
+    height: 100%;
+    background: #000;
+}
+
+/* Video oynatma ikonunun pozisyonu ve görünümü */
+.owl-carousel .owl-video-play-icon {
+    position: absolute;
+    height: 80px;
+    width: 80px;
+    left: 50%;
+    top: 50%;
+    margin-left: -40px;
+    margin-top: -40px;
+    background: url(owl.video.play.png) no-repeat;
+    cursor: pointer;
+    z-index: 1;
+    -webkit-backface-visibility: hidden;
+    transition: transform .1s ease;
+}
+
+/* Video oynatma ikonunun hover efekti */
+.owl-carousel .owl-video-play-icon:hover {
+    -ms-transform: scale(1.3,1.3);
+    transform: scale(1.3,1.3);
+}
+
+/* Video oynarken ikon ve küçük resim gizlenir */
+.owl-carousel .owl-video-playing .owl-video-play-icon,
+.owl-carousel .owl-video-playing .owl-video-tn {
+    display: none;
+}
+
+/* Video küçük resminin görünümü ve opaklık geçişi */
+.owl-carousel .owl-video-tn {
+    opacity: 0;
+    height: 100%;
+    background-position: center center;
+    background-repeat: no-repeat;
+    background-size: contain;
+    transition: opacity .4s ease;
+}
+
+/* Video çerçevesi konumu ve z-index ayarı */
+.owl-carousel .owl-video-frame {
+    position: relative;
+    z-index: 1;
+    height: 100%;
+    width: 100%;
+}

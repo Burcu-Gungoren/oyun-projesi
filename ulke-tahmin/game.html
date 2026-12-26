@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <title>Countrydle - Tahmin Oyunu</title>
+  <style>
+    body { font-family: Arial; text-align: center; padding: 80px 100px; background: url('world-map3.png') no-repeat center center fixed; background-size: cover; background-color: #e6f7ff; } /* arka plan resmi ve mavi yedek renk */
+    input, button { padding: 10px; font-size: 16px; margin-top: 10px; }
+    .result, .guesses-left { margin-top: 20px; font-size: 18px; font-weight: bold; }
+    #selectedCountryBox { position: absolute; top: 10px; right: 10px; background: #eee; padding: 10px 15px; border-radius: 8px; font-weight: bold; box-shadow: 0 0 5px rgba(0,0,0,0.2); z-index: 999; }
+    .help-container { position: absolute; top: 10px; left: 10px; font-size: 18px; cursor: pointer; z-index: 1000; }
+    .tooltip { visibility: hidden; opacity: 0; position: absolute; top: 30px; left: 0; width: 250px; background-color: #fff; color: #333; border: 1px solid #aaa; padding: 10px; border-radius: 8px; box-shadow: 0 0 10px rgba(0,0,0,0.1); font-size: 14px; text-align: left; transition: opacity 0.3s ease; }
+    .help-container:hover .tooltip { visibility: visible; opacity: 1; }
+    .suggestions { position: absolute; left: 50%; transform: translateX(-50%); margin-top: 2px; width: 300px; background-color: white; border: 1px solid #ccc; border-radius: 4px; max-height: 200px; overflow-y: auto; box-shadow: 0 2px 5px rgba(0,0,0,0.1); z-index: 1001; display: none; }
+    .suggestions div { padding: 8px; text-align: left; cursor: pointer; }
+    .suggestions div:hover { background-color: #f0f0f0; }
+  </style>
+</head>
+<body>
+
+  <!-- Yardım kutusu (sol üst) -->
+  <div class="help-container">
+    ❓
+    <div class="tooltip">
+      <!-- Kısa ama anlamlı yardım metni -->
+      <b>Oyun Nasıl Oynanır?</b><br><br><br>
+      - Rastgele ülke seçildi.<br>
+      - Bir ülke yaz ve "Tahmin Et" butonuna bas.<br>
+      - Kıta, nüfus, alan, dil gibi ipuçlarıyla seçilen ülkeyi bulmaya çalış.<br>
+      - Unutma!Toplam 10 tahmin hakkın var.<br>
+      - Doğru tahminle kazan!
+    </div>
+  </div>
+
+  <!-- Seçilen ülke kutusu (sağ üst) -->
+  <div id="selectedCountryBox">Seçilen ülke: ?</div>
+
+  <h1>🌍 Hangi Ülke ile Başlamak İstersin?</h1>
+  <!-- Otomatik tamamlama inputu -->
+  <input type="text" id="guessInput" placeholder="Tahminini yaz" autocomplete="off">
+  <div id="customSuggestions" class="suggestions"></div>
+
+  <br>
+  <button onclick="checkGuess()">Tahmin Et</button>
+  <div class="guesses-left" id="guessesLeft">Kalan tahmin: 10</div>
+  <div class="result" id="resultBox"></div>
+
+  <!-- Veriler ve script -->
+  <script src="countryData.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

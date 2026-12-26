@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <title>Arkanoid - Tam Ekran</title>
+  <style>
+    /* Tüm öğelerin boşluklarını sıfırla */
+    * {
+      margin: 0;
+      padding: 0;
+    }
+
+    /* HTML ve gövde tam ekran boyutunda, taşma gizli */
+    html, body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background-color: #111;
+    }
+
+    /* Canvas ekranda blok olarak görünür */
+    canvas {
+      display: block;
+      background: #222;
+    }
+
+    /* UI arayüzünü konumlandır */
+    #ui {
+      position: absolute;
+      top: 10px;
+      left: 50%;
+      transform: translateX(-50%);
+      text-align: center;
+      z-index: 10;
+      color: white;
+      font-family: sans-serif;
+    }
+
+    /* Başlat butonu stili */
+    #startBtn {
+      padding: 10px 20px;
+      font-size: 18px;
+      background-color: #28a745;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+
+    /* Skor yazısı stili */
+    #score {
+      margin-top: 10px;
+      font-size: 20px;
+    }
+  </style>
+</head>
+<body>
+
+<!-- Kullanıcı arayüzü -->
+<div id="ui">
+  <button id="startBtn">Oyunu Başlat</button>
+  <div id="score">Skor: 0</div>
+</div>
+
+<!-- Oyun ekranı (canvas) -->
+<canvas id="myCanvas"></canvas>
+
+<script>
+  // Canvas ve bağlamı al
+  const canvas = document.getElementById("myCanvas");
+  const ctx = canvas.getContext("2d");
+
+  const startBtn = document.getElementById("startBtn");
+  const scoreDisplay = document.getElementById("score");
+
+  // Ekranı otomatik olarak tam ekran yap
+  function resizeCanvas() {
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+  }
+  resizeCanvas();
+  window.addEventListener("resize", resizeCanvas);
+
+  // Oyun değişkenleri
+  const ballRadius = 10;
+  const paddleHeight = 15;
+  const paddleWidth = 120;
+  let x, y, dx, dy; // Top pozisyon ve hareket
+  let paddleX;
+  let rightPressed = false;
+  let leftPressed = false;
+
+  const brickRowCount = 6;
+  const brickColumnCount = 10;
+  let brickWidth;
+  const brickHeight = 25;
+  const brickPadding = 5;
+  const brickOffsetTop = 50;
+  const brickOffsetLeft = 5;
+
+  let bricks = []; // Tuğla dizisi
+  let score = 0;
+  let isGameRunning = false;
+
+  // Tuş basım olaylarını dinle
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Right" || e.key === "ArrowRight") {
+      rightPressed = true;
+    } else if (e.key === "Left" || e.key === "ArrowLeft") {
+      leftPressed = true;
+    }
+  });
+
+  // Tuş bırakma olaylarını dinle
+  document.addEventListener("keyup", (e) => {
+    if (e.key === "Right" || e.key === "ArrowRight") {
+      rightPressed = false;
+    } else if (e.key === "Left" || e.key === "ArrowLeft") {
+      leftPressed = false;
+    }
+  });
+
+  // Tuğlaları oluştur
+  function initBricks() {
+    bricks = [];
+    brickWidth = (canvas.width - brickOffsetLeft * 2 - (brickColumnCount - 1) * brickPadding) / brickColumnCount;
+    for (let c = 0; c < brickColumnCount; c++) {
+      bricks[c] = [];
+      for (let r = 0; r < brickRowCount; r++) {
+        bricks[c][r] = { x: 0, y: 0, status: 1 }; // status = 1 → görünür
+      }
+    }
+  }
+
+  // Tuğlaları çiz
+  function drawBricks() {
+    for (let c = 0; c < brickColumnCount; c++) {
+      for (let r = 0; r < brickRowCount; r++) {
+        if (bricks[c][r].status === 1) {
+          const brickX = brickOffsetLeft + c * (brickWidth + brickPadding);
+          const brickY = brickOffsetTop + r * (brickHeight + brickPadding);
+          bricks[c][r].x = brickX;
+          bricks[c][r].y = brickY;
+          ctx.beginPath();
+          ctx.rect(brickX, brickY, brickWidth, brickHeight);
+          ctx.fillStyle = "#007BFF";
+          ctx.fill();
+          ctx.closePath();
+        }
+      }
+    }
+  }
+
+  // Topu çiz
+  function drawBall() {
+    ctx.beginPath();
+    ctx.arc(x, y, ballRadius, 0, Math.PI * 2);
+    ctx.fillStyle = "#FFD700";
+    ctx.fill();
+    ctx.closePath();
+  }
+
+  // Platformu çiz
+  function drawPaddle() {
+    ctx.beginPath();
+    ctx.rect(paddleX, canvas.height - paddleHeight - 10, paddleWidth, paddleHeight);
+    ctx.fillStyle = "#00FF00";
+    ctx.fill();
+    ctx.closePath();
+  }
+
+  // Skoru ekrana yaz
+  function drawScore() {
+    scoreDisplay.textContent = "Skor: " + score;
+  }
+
+  // Çarpışma kontrolü
+  function collisionDetection() {
+    for (let c = 0; c < brickColumnCount; c++) {
+      for (let r = 0; r < brickRowCount; r++) {
+        const b = bricks[c][r];
+        if (b.status === 1) {
+          if (
+            x > b.x &&
+            x < b.x + brickWidth &&
+            y > b.y &&
+            y < b.y + brickHeight
+          ) {
+            dy = -dy; // Yön değiştir
+            b.status = 0; // Tuğla kırıldı
+            score++;
+            // Tüm tuğlalar kırıldı mı?
+            if (score === brickRowCount * brickColumnCount) {
+              alert("Tebrikler! Tüm tuğlaları kırdınız!");
+              isGameRunning = false;
+              startBtn.disabled = false;
+            }
+          }
+        }
+      }
+    }
+  }
+
+  // Ana çizim fonksiyonu
+  function draw() {
+    if (!isGameRunning) return;
+
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    drawBricks();
+    drawBall();
+    drawPaddle();
+    drawScore();
+    collisionDetection();
+
+    // Kenarlara çarpma
+    if (x + dx > canvas.width - ballRadius || x + dx < ballRadius) {
+      dx = -dx;
+    }
+    if (y + dy < ballRadius) {
+      dy = -dy;
+    } else if (y + dy > canvas.height - ballRadius - paddleHeight - 10) {
+      // Platforma çarpma kontrolü
+      if (x > paddleX && x < paddleX + paddleWidth) {
+        dy = -dy;
+      } else {
+        // Top düştü → Oyun bitti
+        alert("Oyun Bitti! Skorunuz: " + score);
+        isGameRunning = false;
+        startBtn.disabled = false;
+        return;
+      }
+    }
+
+    x += dx;
+    y += dy;
+
+    // Platformu hareket ettir
+    if (rightPressed && paddleX < canvas.width - paddleWidth) {
+      paddleX += 7;
+    } else if (leftPressed && paddleX > 0) {
+      paddleX -= 7;
+    }
+
+    // Yeni kare için tekrar çiz
+    requestAnimationFrame(draw);
+  }
+
+  // Oyunu başlat
+  startBtn.addEventListener("click", () => {
+    resizeCanvas(); // Canvas boyutunu güncelle
+    x = canvas.width / 2;
+    y = canvas.height - 100;
+    dx = 2;
+    dy = -2;
+    paddleX = (canvas.width - paddleWidth) / 2;
+    score = 0;
+    initBricks(); // Tuğlaları başlat
+    isGameRunning = true;
+    startBtn.disabled = true;
+    draw(); // Çizimi başlat
+  });
+</script>
+
+</body>
+</html>

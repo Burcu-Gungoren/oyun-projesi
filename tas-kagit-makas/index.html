@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="tr">
+  <head>
+    <!-- Karakter kodlaması -->
+    <meta charset="UTF-8" />
+    <!-- Responsive tasarım için viewport ayarı -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!-- Sayfa başlığı -->
+    <title>TAŞ KAĞIT MAKAS</title>
+    <!-- Harici stil dosyası bağlantısı -->
+    <link rel="stylesheet" href="styles.css" />
+    <!-- Google Fonts için bağlantılar -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Roboto:wght@400;700&display=swap"
+      rel="stylesheet"
+    />
+    <!-- Sayfa ikonu -->
+    <link rel="shortcut icon" href="favicon.ico" />
+  </head>
+  <body>
+    <!-- ÜST BÖLÜM (Başlık) -->
+    <header class="header">
+      <h1 class="title">TAŞ KAĞIT MAKAS</h1>
+    </header>
+
+    <!-- ANA İÇERİK -->
+    <main class="main">
+      <!-- Skor tablosu -->
+      <div class="scoreboard">
+        <h2 class="score-info" id="scoreInfo">Seçiminizi yapın</h2>
+        <h3 class="score-message" id="scoreMessage">
+          5 puanı ilk alan oyunu kazanır
+        </h3>
+        <!-- Oyuncu ve bilgisayar skorları -->
+        <div class="scores-container">
+          <div class="score-box">
+            <div class="sign" id="playerSign">❔</div>
+            <p class="score" id="playerScore">Oyuncu: 0</p>
+          </div>
+          <div class="score-box">
+            <div class="sign" id="computerSign">❔</div>
+            <p class="score" id="computerScore">Bilgisayar: 0</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Seçim butonları -->
+      <div class="buttons">
+        <button class="btn btn-square" id="rockBtn">
+          <div class="sign">✊</div>
+        </button>
+        <button class="btn btn-square" id="paperBtn">
+          <div class="sign">✋</div>
+        </button>
+        <button class="btn btn-square" id="scissorsBtn">
+          <div class="sign">✌</div>
+        </button>
+      </div>
+    </main>
+
+    
+
+    <!-- Oyun bitiş modalı -->
+    <div class="modal" id="endgameModal">
+      <p class="modal-title" id="endgameMsg"></p>
+      <button class="btn btn-restart" id="restartBtn">Tekrar dene</button>
+    </div>
+
+    <!-- Sayfa karartma efekti için overlay -->
+    <div class="overlay" id="overlay"></div>
+
+    <!-- JavaScript dosyası -->
+    <script src="script.js"></script>
+  </body>
+</html>
